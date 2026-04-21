@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Gustavo</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #00e5ff;
+            --secondary-color: #00b0ff;
+            --bg-dark: #000000;
+            --bg-card: #0b0f14;
+            --bg-item: #050d14;
+            --text-light: #e0f7ff;
+            --text-accent: #80deea;
+            --border-color: rgba(0, 229, 255, 0.3);
+            --shadow-glow: rgba(0, 229, 255, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #000000 0%, #0a1929 100%);
+            color: var(--text-light);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .dashboard {
+            background: var(--bg-card);
+            max-width: 900px;
+            width: 100%;
+            border-radius: 24px;
+            box-shadow: 
+                0 20px 50px rgba(0, 0, 0, 0.4),
+                0 0 60px var(--shadow-glow);
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .header {
+            margin-bottom: 50px;
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            color: var(--primary-color);
+            text-shadow: 0 0 30px rgba(0, 229, 255, 0.5);
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: var(--text-accent);
+            font-size: 1.3rem;
+        }
+
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: var(--bg-item);
+            border-radius: 20px;
+            padding: 35px 25px;
+            border: 2px solid transparent;
+            transition: all 0.4s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-12px);
+            border-color: var(--primary-color);
+            box-shadow: 0 15px 40px rgba(0, 229, 255, 0.25);
+        }
+
+        .card i {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            display: block;
+            color: var(--primary-color);
+        }
+
+        .card h2 {
+            font-size: 1.6rem;
+            margin-bottom: 12px;
+            color: var(--text-light);
+        }
+
+        .card p {
+            color: var(--text-accent);
+            line-height: 1.5;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+        }
+
+        .btn-voltar {
+            margin-top: 40px;
+            padding: 12px 30px;
+            background: transparent;
+            color: #00ff88;
+            border: 2px solid #00ff88;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-voltar:hover {
+            background: #00ff88;
+            color: #000;
+        }
+
+        @media (max-width: 600px) {
+            .dashboard {
+                padding: 30px 20px;
+            }
+            .header h1 {
+                font-size: 2.4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard">
+        <div class="header">
+            <h1><i class="fas fa-dumbbell"></i> Gustavo Fitness</h1>
+            <p>Escolha sua seção abaixo</p>
+        </div>
+
+        <div class="cards-container">
+            
+            <!-- Card 1: Ficha de Treino -->
+            <div class="card" onclick="window.location.href='ficha.html'">
+                <i class="fas fa-dumbbell"></i>
+                <h2>Ficha de Treino ABCD</h2>
+                <p>Peito, Costas, Pernas, Ombros e Braços<br><strong>Programa de musculação</strong></p>
+            </div>
+
+            <!-- Card 2: Rotina Semanal -->
+            <div class="card" onclick="window.location.href='rotina.html'">
+                <i class="fas fa-calendar-alt"></i>
+                <h2>Rotina Semanal</h2>
+                <p>Acordar, trabalho, treino, oração e lazer<br><strong>Sua rotina completa do dia</strong></p>
+            </div>
+
+            <!-- Card 3: Hidratação -->
+            <div class="card" onclick="window.location.href='agua.html'">
+                <i class="fas fa-glass-water"></i>
+                <h2>Hidratação Diária</h2>
+                <p>2,5 litros de água por dia<br><strong>10 copos • Controle diário</strong></p>
+            </div>
+
+        </div>
+
+        <button class="btn-voltar" onclick="window.location.href='index.html'">
+            <i class="fas fa-home"></i> Voltar ao Menu
+        </button>
+    </div>
+
+    <script>
+        // Pequeno efeito de clique
+        document.querySelectorAll('.card').forEach(card => {
+            card.addEventListener('mousedown', () => {
+                card.style.transform = 'scale(0.95)';
+            });
+            card.addEventListener('mouseup', () => {
+                card.style.transform = 'scale(1)';
+            });
+        });
+    </script>
+</body>
+</html>

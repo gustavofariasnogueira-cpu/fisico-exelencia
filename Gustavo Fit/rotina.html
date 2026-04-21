@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minha Rotina Semanal - Gustavo</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+   
+    <style>
+        /* ===== VARIÁVEIS CSS - TEMA VERDE ===== */
+        :root {
+            --primary-color: #00ff88;           /* Verde neon principal */
+            --secondary-color: #00cc66;         /* Verde mais escuro */
+            --bg-dark: #000000;
+            --bg-card: #0b0f14;
+            --bg-item: #050d0a;
+            --text-light: #e0fff0;
+            --text-accent: #80ffbb;
+            --border-color: rgba(0, 255, 136, 0.3);
+            --shadow-glow: rgba(0, 255, 136, 0.15);
+            --success-color: #00ff88;
+            --warning-color: #ffcc00;
+            --danger-color: #ff3366;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #000000 0%, #0a1f17 100%);
+            color: var(--text-light);
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+        }
+        .header h1 {
+            color: var(--primary-color);
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-shadow: 0 0 20px rgba(0, 255, 136, 0.5);
+        }
+        .header p {
+            color: var(--text-accent);
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* ===== CONTAINER PRINCIPAL ===== */
+        .container {
+            background: var(--bg-card);
+            max-width: 700px;
+            margin: 0 auto;
+            border-radius: 20px;
+            box-shadow:
+                0 20px 40px rgba(0, 0, 0, 0.3),
+                0 0 50px var(--shadow-glow);
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border-color);
+        }
+
+        /* ===== MENU DE DIAS ===== */
+        .menu-dias {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            background: linear-gradient(90deg, #020f0a 0%, #0a1f17 100%);
+            border-bottom: 2px solid var(--border-color);
+            gap: 1px;
+        }
+
+        .botao-dia {
+            padding: 18px 8px;
+            border: none;
+            background: transparent;
+            color: var(--primary-color);
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .botao-dia:hover {
+            background: rgba(0, 255, 136, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .botao-dia.ativo {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: #000;
+            font-weight: 700;
+            box-shadow: 0 4px 15px rgba(0, 255, 136, 0.4);
+        }
+
+        /* ===== CONTEÚDO DOS DIAS ===== */
+        .conteudo-dia {
+            display: none;
+            padding: 30px;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        .conteudo-dia.ativo {
+            display: block;
+        }
+
+        .titulo-dia {
+            color: var(--primary-color);
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        /* ===== LISTA DE ATIVIDADES ===== */
+        .atividades-lista {
+            list-style: none;
+        }
+
+        .atividade-item {
+            background: var(--bg-item);
+            margin-bottom: 12px;
+            padding: 18px 20px;
+            border-radius: 15px;
+            border-left: 5px solid var(--primary-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .atividade-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(0, 255, 136, 0.15);
+        }
+
+        .atividade-item.trabalho { border-left-color: #4fc3f7; }
+        .atividade-item.treino   { border-left-color: var(--primary-color); }
+        .atividade-item.lazer    { border-left-color: #a5d6a7; }
+        .atividade-item.religiao { border-left-color: #ce93d8; }
+
+        .horario {
+            font-weight: 700;
+            color: var(--text-accent);
+            font-size: 1rem;
+            min-width: 110px;
+        }
+
+        .atividade {
+            font-weight: 500;
+            flex: 1;
+            padding: 0 15px;
+        }
+
+        .icone-atividade {
+            font-size: 1.3rem;
+            margin-right: 10px;
+        }
+
+        /* ===== ANIMAÇÕES ===== */
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ===== RESPONSIVIDADE ===== */
+        @media (max-width: 768px) {
+            .menu-dias {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            .botao-dia {
+                padding: 14px 6px;
+                font-size: 0.85rem;
+            }
+            .conteudo-dia {
+                padding: 20px;
+            }
+            .titulo-dia {
+                font-size: 1.5rem;
+            }
+            .atividade-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+            }
+            .horario {
+                min-width: auto;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .menu-dias {
+                grid-template-columns: repeat(7, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1><i class="fas fa-calendar-alt"></i> Minha Rotina Semanal</h1>
+        <p>Rotina organizada de Gustavo</p>
+    </div>
+
+<div style="padding: 15px;">
+    <button onclick="history.back()" style="
+        background: transparent;
+        border: 2px solid #00ff88;
+        color: #00ff88;
+        padding: 8px 18px;
+        font-size: 14px;
+        border-radius: 20px;
+        cursor: pointer;
+        transition: 0.3s;
+    ">
+        ← Voltar
+    </button>
+</div>
+
+    <div class="container">
+        <!-- MENU DE DIAS -->
+        <div class="menu-dias">
+            <button class="botao-dia ativo" onclick="abrirDia(event, 'Segunda')" id="defaultOpen">SEG</button>
+            <button class="botao-dia" onclick="abrirDia(event, 'Terca')">TER</button>
+            <button class="botao-dia" onclick="abrirDia(event, 'Quarta')">QUA</button>
+            <button class="botao-dia" onclick="abrirDia(event, 'Quinta')">QUI</button>
+            <button class="botao-dia" onclick="abrirDia(event, 'Sexta')">SEX</button>
+            <button class="botao-dia" onclick="abrirDia(event, 'Sabado')">SÁB</button>
+            <button class="botao-dia" onclick="abrirDia(event, 'Domingo')">DOM</button>
+        </div>
+
+        <!-- SEGUNDA -->
+        <div id="Segunda" class="conteudo-dia ativo">
+            <h2 class="titulo-dia"><i class="fas fa-fire"></i> Segunda-feira</h2>
+            <ul class="atividades-lista">
+                <li class="atividade-item"><span class="horario">06:30 - 06:35</span> <span class="atividade">Acordar ⏰</span></li>
+                <li class="atividade-item"><span class="horario">06:35 - 06:45</span> <span class="atividade">Flexão 💪</span></li>
+                <li class="atividade-item"><span class="horario">06:45 - 07:00</span> <span class="atividade">Banho 🚿</span></li>
+                <li class="atividade-item"><span class="horario">07:10 - 07:30</span> <span class="atividade">Café ☕</span></li>
+                <li class="atividade-item trabalho"><span class="horario">07:45 - 17:02</span> <span class="atividade">Trabalhar 💼</span></li>
+                <li class="atividade-item treino"><span class="horario">18:10 - 19:50</span> <span class="atividade">Treinar 🏋️‍♂️</span></li>
+                <li class="atividade-item religiao"><span class="horario">20:30 - 20:45</span> <span class="atividade">Orar 🙏</span></li>
+                <li class="atividade-item lazer"><span class="horario">20:50 - 22:25</span> <span class="atividade">Livre 📺</span></li>
+                <li class="atividade-item"><span class="horario">22:30 - 06:30</span> <span class="atividade">Dormir 😴</span></li>
+            </ul>
+        </div>
+
+        <!-- TERÇA -->
+        <div id="Terca" class="conteudo-dia">
+            <h2 class="titulo-dia"><i class="fas fa-bolt"></i> Terça-feira</h2>
+            <ul class="atividades-lista">
+                <li class="atividade-item"><span class="horario">06:30 - 06:35</span> <span class="atividade">Acordar ⏰</span></li>
+                <li class="atividade-item"><span class="horario">06:35 - 06:45</span> <span class="atividade">Flexão 💪</span></li>
+                <li class="atividade-item"><span class="horario">06:45 - 07:00</span> <span class="atividade">Banho 🚿</span></li>
+                <li class="atividade-item"><span class="horario">07:10 - 07:30</span> <span class="atividade">Café ☕</span></li>
+                <li class="atividade-item trabalho"><span class="horario">07:45 - 17:02</span> <span class="atividade">Trabalhar 💼</span></li>
+                <li class="atividade-item treino"><span class="horario">18:10 - 19:50</span> <span class="atividade">Treinar 🏋️‍♂️</span></li>
+                <li class="atividade-item religiao"><span class="horario">20:30 - 20:45</span> <span class="atividade">Orar 🙏</span></li>
+                <li class="atividade-item lazer"><span class="horario">20:50 - 22:25</span> <span class="atividade">Livre 📺</span></li>
+                <li class="atividade-item"><span class="horario">22:30 - 06:30</span> <span class="atividade">Dormir 😴</span></li>
+            </ul>
+        </div>
+
+        <!-- QUARTA -->
+        <div id="Quarta" class="conteudo-dia">
+            <h2 class="titulo-dia"><i class="fas fa-bed"></i> Quarta-feira</h2>
+            <ul class="atividades-lista">
+                <li class="atividade-item"><span class="horario">06:30 - 06:35</span> <span class="atividade">Acordar ⏰</span></li>
+                <li class="atividade-item"><span class="horario">06:35 - 06:45</span> <span class="atividade">Flexão 💪</span></li>
+                <li class="atividade-item"><span class="horario">06:45 - 07:00</span> <span class="atividade">Banho 🚿</span></li>
+                <li class="atividade-item"><span class="horario">07:10 - 07:30</span> <span class="atividade">Café ☕</span></li>
+                <li class="atividade-item trabalho"><span class="horario">07:45 - 17:02</span> <span class="atividade">Trabalhar 💼</span></li>
+                <li class="atividade-item lazer"><span class="horario">18:10 - 19:50</span> <span class="atividade">Livre (Descanso) 😌</span></li>
+                <li class="atividade-item religiao"><span class="horario">20:30 - 20:45</span> <span class="atividade">Orar 🙏</span></li>
+                <li class="atividade-item lazer"><span class="horario">20:50 - 22:25</span> <span class="atividade">Livre 📺</span></li>
+                <li class="atividade-item"><span class="horario">22:30 - 06:30</span> <span class="atividade">Dormir 😴</span></li>
+            </ul>
+        </div>
+
+        <!-- QUINTA -->
+        <div id="Quinta" class="conteudo-dia">
+            <h2 class="titulo-dia"><i class="fas fa-muscle"></i> Quinta-feira</h2>
+            <ul class="atividades-lista">
+                <li class="atividade-item"><span class="horario">06:30 - 06:35</span> <span class="atividade">Acordar ⏰</span></li>
+                <li class="atividade-item"><span class="horario">06:35 - 06:45</span> <span class="atividade">Flexão 💪</span></li>
+                <li class="atividade-item"><span class="horario">06:45 - 07:00</span> <span class="atividade">Banho 🚿</span></li>
+                <li class="atividade-item"><span class="horario">07:10 - 07:30</span> <span class="atividade">Café ☕</span></li>
+                <li class="atividade-item trabalho"><span class="horario">07:45 - 17:02</span> <span class="atividade">Trabalhar 💼</span></li>
+                <li class="atividade-item treino"><span class="horario">18:10 - 19:50</span> <span class="atividade">Treinar 🏋️‍♂️</span></li>
+                <li class="atividade-item religiao"><span class="horario">20:30 - 20:45</span> <span class="atividade">Orar 🙏</span></li>
+                <li class="atividade-item lazer"><span class="horario">20:50 - 22:25</span> <span class="atividade">Livre 📺</span></li>
+                <li class="atividade-item"><span class="horario">22:30 - 06:30</span> <span class="atividade">Dormir 😴</span></li>
+            </ul>
+        </div>
+
+        <!-- SEXTA -->
+        <div id="Sexta" class="conteudo-dia">
+            <h2 class="titulo-dia"><i class="fas fa-running"></i> Sexta-feira</h2>
+            <ul class="atividades-lista">
+                <li class="atividade-item"><span class="horario">06:30 - 06:35</span> <span class="atividade">Acordar ⏰</span></li>
+                <li class="atividade-item"><span class="horario">06:35 - 06:45</span> <span class="atividade">Flexão 💪</span></li>
+                <li class="atividade-item"><span class="horario">06:45 - 07:00</span> <span class="atividade">Banho 🚿</span></li>
+                <li class="atividade-item"><span class="horario">07:10 - 07:30</span> <span class="atividade">Café ☕</span></li>
+                <li class="atividade-item trabalho"><span class="horario">07:45 - 17:02</span> <span class="atividade">Trabalhar 💼</span></li>
+                <li class="atividade-item treino"><span class="horario">18:10 - 19:50</span> <span class="atividade">Treinar 🏋️‍♂️</span></li>
+                <li class="atividade-item religiao"><span class="horario">20:30 - 20:45</span> <span class="atividade">Orar 🙏</span></li>
+                <li class="atividade-item lazer"><span class="horario">20:50 - 22:25</span> <span class="atividade">Livre 📺</span></li>
+                <li class="atividade-item"><span class="horario">22:30 - 06:30</span> <span class="atividade">Dormir 😴</span></li>
+            </ul>
+        </div>
+
+        <!-- SÁBADO -->
+        <div id="Sabado" class="conteudo-dia">
+            <h2 class="titulo-dia"><i class="fas fa-gamepad"></i> Sábado</h2>
+            <ul class="atividades-lista">
+                <li class="atividade-item"><span class="horario">06:30 - 06:35</span> <span class="atividade">Acordar ⏰</span></li>
+                <li class="atividade-item"><span class="horario">06:35 - 06:45</span> <span class="atividade">Flexão 💪</span></li>
+                <li class="atividade-item"><span class="horario">06:45 - 07:00</span> <span class="atividade">Banho 🚿</span></li>
+                <li class="atividade-item"><span class="horario">07:10 - 07:30</span> <span class="atividade">Café ☕</span></li>
+                <li class="atividade-item lazer"><span class="horario">10:00 - 12:00</span> <span class="atividade">Futebol ⚽</span></li>
+                <li class="atividade-item religiao"><span class="horario">18:10 - 21:00</span> <span class="atividade">Ceia 🥖</span></li>
+                <li class="atividade-item religiao"><span class="horario">22:00 - 22:15</span> <span class="atividade">Orar 🙏</span></li>
+                <li class="atividade-item"><span class="horario">22:30 - 06:30</span> <span class="atividade">Dormir 😴</span></li>
+            </ul>
+        </div>
+
+        <!-- DOMINGO -->
+        <div id="Domingo" class="conteudo-dia">
+            <h2 class="titulo-dia"><i class="fas fa-church"></i> Domingo</h2>
+            <ul class="atividades-lista">
+                <li class="atividade-item"><span class="horario">06:30 - 06:35</span> <span class="atividade">Acordar ⏰</span></li>
+                <li class="atividade-item"><span class="horario">06:35 - 06:45</span> <span class="atividade">Flexão 💪</span></li>
+                <li class="atividade-item"><span class="horario">06:45 - 07:00</span> <span class="atividade">Banho 🚿</span></li>
+                <li class="atividade-item"><span class="horario">07:10 - 07:30</span> <span class="atividade">Café ☕</span></li>
+                <li class="atividade-item religiao"><span class="horario">09:00 - 12:20</span> <span class="atividade">Igreja ⛪</span></li>
+                <li class="atividade-item religiao"><span class="horario">18:10 - 21:00</span> <span class="atividade">Culto 🙌</span></li>
+                <li class="atividade-item religiao"><span class="horario">22:00 - 22:15</span> <span class="atividade">Orar 🙏</span></li>
+                <li class="atividade-item"><span class="horario">22:30 - 06:30</span> <span class="atividade">Dormir 😴</span></li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        function abrirDia(evt, diaNome) {
+            // Esconde todos os conteúdos
+            const conteudos = document.getElementsByClassName("conteudo-dia");
+            for (let i = 0; i < conteudos.length; i++) {
+                conteudos[i].classList.remove("ativo");
+            }
+
+            // Remove ativo de todos os botões
+            const botoes = document.getElementsByClassName("botao-dia");
+            for (let i = 0; i < botoes.length; i++) {
+                botoes[i].classList.remove("ativo");
+            }
+
+            // Mostra o selecionado
+            document.getElementById(diaNome).classList.add("ativo");
+            evt.currentTarget.classList.add("ativo");
+        }
+
+        // Abre a segunda-feira por padrão
+        document.addEventListener("DOMContentLoaded", function() {
+            document.getElementById("defaultOpen").click();
+        });
+    </script>
+</body>
+</html>

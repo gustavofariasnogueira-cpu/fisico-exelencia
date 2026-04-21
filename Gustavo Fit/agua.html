@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hidratação Diária 2.5L - Gustavo</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #00e5ff;     /* Azul Ciano predominante */
+            --secondary-color: #00b0ff;
+            --bg-dark: #000000;
+            --bg-card: #0b0f14;
+            --bg-item: #050d14;
+            --text-light: #e0f7ff;
+            --text-accent: #80deea;
+            --border-color: rgba(0, 229, 255, 0.35);
+            --shadow-glow: rgba(0, 229, 255, 0.18);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #000000 0%, #0a1929 100%);
+            color: var(--text-light);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+        }
+        .header h1 {
+            color: var(--primary-color);
+            font-size: 2.6rem;
+            font-weight: 700;
+            text-shadow: 0 0 25px rgba(0, 229, 255, 0.6);
+        }
+        .header p {
+            color: var(--text-accent);
+            font-size: 1.2rem;
+            margin-top: 8px;
+        }
+
+        .container {
+            background: var(--bg-card);
+            max-width: 720px;
+            margin: 0 auto;
+            border-radius: 20px;
+            box-shadow: 
+                0 20px 40px rgba(0,0,0,0.3),
+                0 0 60px var(--shadow-glow);
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+
+        .menu-dias {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            background: linear-gradient(90deg, #020b14 0%, #0a1929 100%);
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .botao-dia {
+            padding: 18px 8px;
+            border: none;
+            background: transparent;
+            color: var(--primary-color);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.95rem;
+        }
+
+        .botao-dia:hover {
+            background: rgba(0, 229, 255, 0.12);
+            transform: translateY(-2px);
+        }
+
+        .botao-dia.ativo {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: #000;
+            font-weight: 700;
+            box-shadow: 0 4px 15px rgba(0, 229, 255, 0.4);
+        }
+
+        .conteudo-dia {
+            display: none;
+            padding: 30px;
+            animation: slideIn 0.5s ease-out;
+        }
+        .conteudo-dia.ativo {
+            display: block;
+        }
+
+        .titulo-dia {
+            color: var(--primary-color);
+            font-size: 1.9rem;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .meta-geral {
+            background: var(--bg-item);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 30px;
+            border: 2px solid var(--border-color);
+        }
+        .meta-quantidade {
+            font-size: 2.8rem;
+            font-weight: 900;
+            color: var(--primary-color);
+        }
+
+        .copos-lista {
+            list-style: none;
+        }
+
+        .copo-item {
+            background: var(--bg-item);
+            margin-bottom: 12px;
+            padding: 18px 22px;
+            border-radius: 16px;
+            border-left: 6px solid var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .copo-item:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px rgba(0, 229, 255, 0.2);
+        }
+
+        .copo-item.bebido {
+            border-left-color: #00ffaa;
+            opacity: 0.85;
+            text-decoration: line-through;
+        }
+
+        .copo-horario {
+            font-weight: 700;
+            color: var(--text-accent);
+            min-width: 90px;
+            font-size: 1.1rem;
+        }
+
+        .copo-info {
+            flex: 1;
+        }
+
+        .copo-texto {
+            font-size: 1.05rem;
+            font-weight: 500;
+        }
+
+        .copo-quantidade {
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        .progresso {
+            margin-top: 30px;
+            text-align: center;
+        }
+        .progresso-bar {
+            height: 14px;
+            background: rgba(0, 229, 255, 0.15);
+            border-radius: 20px;
+            overflow: hidden;
+            margin: 12px 0;
+        }
+        .progresso-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            width: 0%;
+            transition: width 0.6s ease;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .menu-dias {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            .botao-dia {
+                padding: 14px 6px;
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1><i class="fas fa-glass-water"></i> Hidratação Diária</h1>
+        <p>Meta: 2,5 litros • 10 copos de 250ml por dia</p>
+    </div>
+
+<div style="padding: 15px;">
+    <button onclick="history.back()" style="
+        background: transparent;
+        border: 2px solid #00ff88;
+        color: #00ff88;
+        padding: 8px 18px;
+        font-size: 14px;
+        border-radius: 20px;
+        cursor: pointer;
+        transition: 0.3s;
+    ">
+        ← Voltar
+    </button>
+</div>
+
+    <div class="container">
+        <!-- Menu -->
+        <div class="menu-dias">
+            <button class="botao-dia ativo" onclick="abrirDia(event, 'Segunda')" id="defaultOpen">SEG</button>
+            <button class="botao-dia" onclick="abrirDia(event, 'Terca')">TER</button>
+            <button class="botao-dia" onclick="abrirDia(event, 'Quarta')">QUA</button>
+            <button class="botao-dia" onclick="abrirDia(event, 'Quinta')">QUI</button>
+            <button class="botao-dia" onclick="abrirDia(event, 'Sexta')">SEX</button>
+            <button class="botao-dia" onclick="abrirDia(event, 'Sabado')">SÁB</button>
+            <button class="botao-dia" onclick="abrirDia(event, 'Domingo')">DOM</button>
+        </div>
+
+        <!-- Segunda -->
+        <div id="Segunda" class="conteudo-dia ativo">
+            <h2 class="titulo-dia"><i class="fas fa-calendar-day"></i> Segunda-feira</h2>
+            <div class="meta-geral">
+                <h3>Meta do Dia</h3>
+                <div class="meta-quantidade">2,5 Litros</div>
+                <small>10 copos de 250ml</small>
+            </div>
+            <ul class="copos-lista" id="lista-segunda"></ul>
+            <div class="progresso">
+                <strong>Progresso: <span id="progresso-segunda">0</span>/10 copos</strong>
+                <div class="progresso-bar"><div class="progresso-fill" id="barra-segunda"></div></div>
+            </div>
+        </div>
+
+        <!-- Terça -->
+        <div id="Terca" class="conteudo-dia">
+            <h2 class="titulo-dia"><i class="fas fa-calendar-day"></i> Terça-feira</h2>
+            <div class="meta-geral">
+                <h3>Meta do Dia</h3>
+                <div class="meta-quantidade">2,5 Litros</div>
+                <small>10 copos de 250ml</small>
+            </div>
+            <ul class="copos-lista" id="lista-terca"></ul>
+            <div class="progresso">
+                <strong>Progresso: <span id="progresso-terca">0</span>/10 copos</strong>
+                <div class="progresso-bar"><div class="progresso-fill" id="barra-terca"></div></div>
+            </div>
+        </div>
+
+        <!-- Quarta -->
+        <div id="Quarta" class="conteudo-dia">
+            <h2 class="titulo-dia"><i class="fas fa-calendar-day"></i> Quarta-feira</h2>
+            <div class="meta-geral">
+                <h3>Meta do Dia</h3>
+                <div class="meta-quantidade">2,5 Litros</div>
+                <small>10 copos de 250ml</small>
+            </div>
+            <ul class="copos-lista" id="lista-quarta"></ul>
+            <div class="progresso">
+                <strong>Progresso: <span id="progresso-quarta">0</span>/10 copos</strong>
+                <div class="progresso-bar"><div class="progresso-fill" id="barra-quarta"></div></div>
+            </div>
+        </div>
+
+        <!-- Quinta -->
+        <div id="Quinta" class="conteudo-dia">
+            <h2 class="titulo-dia"><i class="fas fa-calendar-day"></i> Quinta-feira</h2>
+            <div class="meta-geral">
+                <h3>Meta do Dia</h3>
+                <div class="meta-quantidade">2,5 Litros</div>
+                <small>10 copos de 250ml</small>
+            </div>
+            <ul class="copos-lista" id="lista-quinta"></ul>
+            <div class="progresso">
+                <strong>Progresso: <span id="progresso-quinta">0</span>/10 copos</strong>
+                <div class="progresso-bar"><div class="progresso-fill" id="barra-quinta"></div></div>
+            </div>
+        </div>
+
+        <!-- Sexta -->
+        <div id="Sexta" class="conteudo-dia">
+            <h2 class="titulo-dia"><i class="fas fa-calendar-day"></i> Sexta-feira</h2>
+            <div class="meta-geral">
+                <h3>Meta do Dia</h3>
+                <div class="meta-quantidade">2,5 Litros</div>
+                <small>10 copos de 250ml</small>
+            </div>
+            <ul class="copos-lista" id="lista-sexta"></ul>
+            <div class="progresso">
+                <strong>Progresso: <span id="progresso-sexta">0</span>/10 copos</strong>
+                <div class="progresso-bar"><div class="progresso-fill" id="barra-sexta"></div></div>
+            </div>
+        </div>
+
+        <!-- Sábado -->
+        <div id="Sabado" class="conteudo-dia">
+            <h2 class="titulo-dia"><i class="fas fa-calendar-day"></i> Sábado</h2>
+            <div class="meta-geral">
+                <h3>Meta do Dia</h3>
+                <div class="meta-quantidade">2,5 Litros</div>
+                <small>10 copos de 250ml</small>
+            </div>
+            <ul class="copos-lista" id="lista-sabado"></ul>
+            <div class="progresso">
+                <strong>Progresso: <span id="progresso-sabado">0</span>/10 copos</strong>
+                <div class="progresso-bar"><div class="progresso-fill" id="barra-sabado"></div></div>
+            </div>
+        </div>
+
+        <!-- Domingo -->
+        <div id="Domingo" class="conteudo-dia">
+            <h2 class="titulo-dia"><i class="fas fa-calendar-day"></i> Domingo</h2>
+            <div class="meta-geral">
+                <h3>Meta do Dia</h3>
+                <div class="meta-quantidade">2,5 Litros</div>
+                <small>10 copos de 250ml</small>
+            </div>
+            <ul class="copos-lista" id="lista-domingo"></ul>
+            <div class="progresso">
+                <strong>Progresso: <span id="progresso-domingo">0</span>/10 copos</strong>
+                <div class="progresso-bar"><div class="progresso-fill" id="barra-domingo"></div></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const horarios = [
+            { hora: "07:00", texto: "Ao acordar" },
+            { hora: "08:30", texto: "Café da manhã" },
+            { hora: "10:00", texto: "Início da manhã" },
+            { hora: "11:30", texto: "Antes do almoço" },
+            { hora: "13:00", texto: "Após o almoço" },
+            { hora: "14:30", texto: "Início da tarde" },
+            { hora: "16:00", texto: "Meio da tarde" },
+            { hora: "17:30", texto: "Antes do treino" },
+            { hora: "19:00", texto: "Jantar" },
+            { hora: "21:30", texto: "Antes de dormir" }
+        ];
+
+        const dias = ['segunda', 'terca', 'quarta', 'quinta', 'sexta', 'sabado', 'domingo'];
+
+        function criarLista(dia) {
+            const lista = document.getElementById(`lista-${dia}`);
+            if (!lista) return;
+
+            lista.innerHTML = '';
+            horarios.forEach((item) => {
+                const li = document.createElement('li');
+                li.className = 'copo-item';
+                li.innerHTML = `
+                    <i class="fas fa-glass-water fa-2x"></i>
+                    <div class="copo-horario">${item.hora}</div>
+                    <div class="copo-info">
+                        <div class="copo-texto">${item.texto}</div>
+                        <div class="copo-quantidade">250 ml</div>
+                    </div>
+                `;
+                li.addEventListener('click', () => {
+                    li.classList.toggle('bebido');
+                    atualizarProgresso(dia);
+                });
+                lista.appendChild(li);
+            });
+        }
+
+        function atualizarProgresso(dia) {
+            const lista = document.getElementById(`lista-${dia}`);
+            const coposBebidos = lista ? lista.querySelectorAll('.bebido').length : 0;
+            
+            const progressoTexto = document.getElementById(`progresso-${dia}`);
+            const barra = document.getElementById(`barra-${dia}`);
+
+            if (progressoTexto) progressoTexto.textContent = coposBebidos;
+            if (barra) barra.style.width = `${(coposBebidos / 10) * 100}%`;
+        }
+
+        function abrirDia(evt, diaNome) {
+            document.querySelectorAll('.conteudo-dia').forEach(el => el.classList.remove('ativo'));
+            document.querySelectorAll('.botao-dia').forEach(el => el.classList.remove('ativo'));
+
+            document.getElementById(diaNome).classList.add('ativo');
+            evt.currentTarget.classList.add('ativo');
+        }
+
+        // Inicialização
+        document.addEventListener('DOMContentLoaded', () => {
+            dias.forEach(dia => {
+                criarLista(dia);
+            });
+
+            // Abre a Segunda por padrão
+            document.getElementById("defaultOpen").click();
+        });
+    </script>
+</body>
+</html>

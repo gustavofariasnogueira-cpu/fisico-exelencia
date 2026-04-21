@@ -1,0 +1,1507 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ficha de Treino ABCD - Paulo</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    
+    <style>
+        /* ===== VARIÁVEIS CSS ===== */
+        :root {
+            --primary-color: #00e5ff;
+            --secondary-color: #2979ff;
+            --bg-dark: #000000;
+            --bg-card: #0b0f14;
+            --bg-item: #050d14;
+            --text-light: #e0f7ff;
+            --text-accent: #80deea;
+            --border-color: rgba(0, 229, 255, 0.3);
+            --shadow-glow: rgba(0, 229, 255, 0.15);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --success-color: #00ff88;
+            --warning-color: #ff9500;
+            --danger-color: #ff3366;
+        }
+
+        /* ===== RESET E ESTILO GLOBAL ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #000000 0%, #0a1929 100%);
+            color: var(--text-light);
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+        }
+
+        .header h1 {
+            color: var(--primary-color);
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-shadow: 0 0 20px rgba(0, 229, 255, 0.5);
+        }
+
+        .header p {
+            color: var(--text-accent);
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* ===== CONTAINER PRINCIPAL ===== */
+        .container {
+            background: var(--bg-card);
+            max-width: 800px;
+            margin: 0 auto;
+            border-radius: 20px;
+            box-shadow: 
+                0 20px 40px rgba(0, 0, 0, 0.3),
+                0 0 50px var(--shadow-glow);
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border-color);
+        }
+
+        /* ===== MENU PRINCIPAL ===== */
+        .menu-principal {
+            display: grid;
+            grid-template-columns: repeat(8, 1fr);
+            background: linear-gradient(90deg, #020b14 0%, #0a1929 100%);
+            border-bottom: 2px solid var(--border-color);
+            gap: 1px;
+        }
+
+        .botao-principal {
+            padding: 18px 8px;
+            border: none;
+            background: transparent;
+            color: var(--primary-color);
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .botao-principal::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 229, 255, 0.1), transparent);
+            transition: var(--transition);
+        }
+
+        .botao-principal:hover::before {
+            left: 100%;
+        }
+
+        .botao-principal:hover {
+            background: rgba(0, 229, 255, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .botao-principal.ativo {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: #000;
+            font-weight: 700;
+            box-shadow: 
+                0 4px 15px rgba(0, 229, 255, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+        }
+
+        .botao-principal.ativo::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: #000;
+        }
+
+        /* ===== CONTEÚDO ===== */
+        .conteudo-secao {
+            display: none;
+            padding: 30px;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        .conteudo-secao.ativo {
+            display: block;
+        }
+
+        .titulo-secao {
+            color: var(--primary-color);
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .titulo-secao i {
+            font-size: 1.5rem;
+            color: var(--secondary-color);
+        }
+
+        /* ===== CARDS DE EXERCÍCIOS ===== */
+        .exercicio-card {
+            background: var(--bg-item);
+            margin-bottom: 20px;
+            padding: 25px;
+            border-radius: 15px;
+            border-left: 5px solid var(--primary-color);
+            box-shadow: 
+                0 8px 25px rgba(0, 0, 0, 0.2),
+                0 0 20px var(--shadow-glow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .exercicio-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+        }
+
+        .exercicio-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 
+                0 15px 35px rgba(0, 0, 0, 0.3),
+                0 0 30px var(--shadow-glow);
+        }
+
+        .exercicio-card.descanso {
+            border-left-color: var(--secondary-color);
+            background: linear-gradient(135deg, var(--bg-item) 0%, rgba(41, 121, 255, 0.05) 100%);
+        }
+
+        .horario {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 700;
+            color: var(--text-accent);
+            font-size: 1rem;
+            margin-bottom: 15px;
+            padding: 8px 15px;
+            background: rgba(0, 229, 255, 0.1);
+            border-radius: 25px;
+            border: 1px solid var(--border-color);
+        }
+
+        .exercicios-lista {
+            list-style: none;
+            margin-top: 15px;
+        }
+
+        .exercicio-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(0, 229, 255, 0.1);
+            transition: var(--transition);
+        }
+
+        .exercicio-item:last-child {
+            border-bottom: none;
+        }
+
+        .exercicio-item:hover {
+            padding-left: 10px;
+            color: var(--primary-color);
+        }
+
+        .exercicio-item::before {
+            content: '💪';
+            font-size: 1.2rem;
+            min-width: 20px;
+        }
+
+        .exercicio-nome {
+            font-weight: 600;
+            flex: 1;
+        }
+
+        .exercicio-specs {
+            color: var(--text-accent);
+            font-size: 0.9rem;
+            font-weight: 500;
+            background: rgba(0, 229, 255, 0.1);
+            padding: 4px 10px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
+
+        /* ===== CARDS DE DESCANSO ===== */
+        .descanso-content {
+            text-align: center;
+            padding: 30px;
+            font-size: 1.2rem;
+            color: var(--text-accent);
+        }
+
+        .descanso-content i {
+            font-size: 3rem;
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        /* ===== ESTATÍSTICAS ===== */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 15px;
+            background: rgba(0, 229, 255, 0.05);
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+        }
+
+        .stat-number {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--text-accent);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* ===== CRONÔMETRO ===== */
+        .cronometro-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .cronometro-card {
+            background: var(--bg-item);
+            padding: 30px;
+            border-radius: 20px;
+            border: 2px solid var(--border-color);
+            text-align: center;
+            box-shadow: 
+                0 10px 30px rgba(0, 0, 0, 0.3),
+                0 0 25px var(--shadow-glow);
+            transition: var(--transition);
+        }
+
+        .cronometro-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 
+                0 15px 40px rgba(0, 0, 0, 0.4),
+                0 0 35px var(--shadow-glow);
+        }
+
+        .cronometro-titulo {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .cronometro-display {
+            font-size: 3rem;
+            font-weight: 900;
+            color: var(--text-light);
+            margin-bottom: 25px;
+            font-family: 'Courier New', monospace;
+            text-shadow: 0 0 20px rgba(0, 229, 255, 0.3);
+            letter-spacing: 2px;
+        }
+
+        .cronometro-display.ativo {
+            color: var(--success-color);
+            animation: pulse 1s infinite;
+        }
+
+        .cronometro-display.alerta {
+            color: var(--warning-color);
+            animation: pulse 0.5s infinite;
+        }
+
+        .cronometro-display.perigo {
+            color: var(--danger-color);
+            animation: pulse 0.3s infinite;
+        }
+
+        .cronometro-controles {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .btn-cronometro {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-width: 100px;
+            justify-content: center;
+        }
+
+        .btn-play {
+            background: var(--success-color);
+            color: #000;
+        }
+
+        .btn-pause {
+            background: var(--warning-color);
+            color: #000;
+        }
+
+        .btn-stop {
+            background: var(--danger-color);
+            color: #fff;
+        }
+
+        .btn-reset {
+            background: var(--secondary-color);
+            color: #fff;
+        }
+
+        .btn-cronometro:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-cronometro:active {
+            transform: translateY(0);
+        }
+
+        .presets-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .preset-btn {
+            padding: 8px 12px;
+            background: rgba(0, 229, 255, 0.1);
+            border: 1px solid var(--border-color);
+            border-radius: 15px;
+            color: var(--text-accent);
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .preset-btn:hover {
+            background: rgba(0, 229, 255, 0.2);
+            color: var(--primary-color);
+            transform: translateY(-1px);
+        }
+
+        /* ===== HISTÓRICO DE TREINOS ===== */
+        .historico-container {
+            background: var(--bg-item);
+            padding: 25px;
+            border-radius: 15px;
+            border: 1px solid var(--border-color);
+            margin-top: 30px;
+        }
+
+        .historico-titulo {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .historico-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(0, 229, 255, 0.1);
+        }
+
+        .historico-item:last-child {
+            border-bottom: none;
+        }
+
+        .historico-tempo {
+            font-weight: 600;
+            color: var(--success-color);
+        }
+
+        .historico-data {
+            color: var(--text-accent);
+            font-size: 0.9rem;
+        }
+
+        /* ===== ANIMAÇÕES ===== */
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        .shake {
+            animation: shake 0.5s ease-in-out;
+        }
+
+        /* ===== RESPONSIVIDADE ===== */
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .menu-principal {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 0;
+            }
+
+            .botao-principal {
+                padding: 15px 4px;
+                font-size: 0.8rem;
+            }
+
+            .conteudo-secao {
+                padding: 20px;
+            }
+
+            .titulo-secao {
+                font-size: 1.4rem;
+                flex-direction: column;
+                text-align: center;
+                gap: 10px;
+            }
+
+            .exercicio-card {
+                padding: 20px;
+            }
+
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .cronometro-container {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .cronometro-display {
+                font-size: 2.5rem;
+            }
+
+            .cronometro-controles {
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+
+            .btn-cronometro {
+                min-width: 80px;
+                padding: 10px 15px;
+                font-size: 0.9rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .botao-principal {
+                padding: 12px 2px;
+                font-size: 0.7rem;
+            }
+
+            .exercicio-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+            }
+
+            .exercicio-specs {
+                align-self: flex-end;
+            }
+
+            .cronometro-display {
+                font-size: 2rem;
+            }
+
+            .presets-container {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        /* ===== MODO ESCURO APRIMORADO ===== */
+        .dark-mode-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: var(--primary-color);
+            color: #000;
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: var(--transition);
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0, 229, 255, 0.3);
+        }
+
+        .dark-mode-toggle:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(0, 229, 255, 0.5);
+        }
+
+        /* ===== NOTIFICAÇÕES ===== */
+        .notification {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            background: var(--bg-card);
+            border: 2px solid var(--primary-color);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            z-index: 1001;
+            transform: translateX(400px);
+            transition: var(--transition);
+            max-width: 300px;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .notification-title {
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .notification-message {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+<div style="padding: 15px;">
+    <button onclick="history.back()" style="
+        background: transparent;
+        border: 2px solid #00ff88;
+        color: #00ff88;
+        padding: 8px 18px;
+        font-size: 14px;
+        border-radius: 20px;
+        cursor: pointer;
+        transition: 0.3s;
+    ">
+        ← Voltar
+    </button>
+</div>
+
+    <button class="dark-mode-toggle" onclick="toggleTheme()" title="Alternar tema">
+        <i class="fas fa-moon"></i>
+    </button>
+
+    <div class="header">
+        <h1><i class="fas fa-dumbbell"></i> Ficha de Treino ABCD</h1>
+        <p>Programa de treinamento personalizado para Paulo</p>
+    </div>
+
+    <div class="container">
+        <div class="menu-principal">
+            <button class="botao-principal ativo" onclick="abrirSecao(event, 'Segunda')" id="defaultOpen">
+                <i class="fas fa-fire"></i><br>SEG
+            </button>
+            <button class="botao-principal" onclick="abrirSecao(event, 'Terca')">
+                <i class="fas fa-bolt"></i><br>TER
+            </button>
+            <button class="botao-principal" onclick="abrirSecao(event, 'Quarta')">
+                <i class="fas fa-bed"></i><br>QUA
+            </button>
+            <button class="botao-principal" onclick="abrirSecao(event, 'Quinta')">
+                <i class="fas fa-muscle"></i><br>QUI
+            </button>
+            <button class="botao-principal" onclick="abrirSecao(event, 'Sexta')">
+                <i class="fas fa-running"></i><br>SEX
+            </button>
+            <button class="botao-principal" onclick="abrirSecao(event, 'Sabado')">
+                <i class="fas fa-gamepad"></i><br>SÁB
+            </button>
+            <button class="botao-principal" onclick="abrirSecao(event, 'Domingo')">
+                <i class="fas fa-couch"></i><br>DOM
+            </button>
+            <button class="botao-principal" onclick="abrirSecao(event, 'Cronometro')">
+                <i class="fas fa-stopwatch"></i><br>TIMER
+            </button>
+        </div>
+
+        <!-- CRONÔMETRO -->
+        <div id="Cronometro" class="conteudo-secao">
+            <h2 class="titulo-secao">
+                <i class="fas fa-stopwatch"></i>
+                Cronômetro de Treino
+            </h2>
+            
+            <div class="cronometro-container">
+                <!-- Cronômetro de Treino -->
+                <div class="cronometro-card">
+                    <div class="cronometro-titulo">
+                        <i class="fas fa-play-circle"></i>
+                        Tempo de Treino
+                    </div>
+                    <div class="cronometro-display" id="cronometroTreino">00:00:00</div>
+                    <div class="cronometro-controles">
+                        <button class="btn-cronometro btn-play" onclick="iniciarCronometroTreino()">
+                            <i class="fas fa-play"></i> Play
+                        </button>
+                        <button class="btn-cronometro btn-pause" onclick="pausarCronometroTreino()">
+                            <i class="fas fa-pause"></i> Pause
+                        </button>
+                        <button class="btn-cronometro btn-reset" onclick="resetarCronometroTreino()">
+                            <i class="fas fa-redo"></i> Reset
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Timer de Descanso -->
+                <div class="cronometro-card">
+                    <div class="cronometro-titulo">
+                        <i class="fas fa-hourglass-half"></i>
+                        Timer de Descanso
+                    </div>
+                    <div class="cronometro-display" id="timerDescanso">01:00</div>
+                    <div class="cronometro-controles">
+                        <button class="btn-cronometro btn-play" onclick="iniciarTimerDescanso()">
+                            <i class="fas fa-play"></i> Start
+                        </button>
+                        <button class="btn-cronometro btn-pause" onclick="pausarTimerDescanso()">
+                            <i class="fas fa-pause"></i> Pause
+                        </button>
+                        <button class="btn-cronometro btn-stop" onclick="pararTimerDescanso()">
+                            <i class="fas fa-stop"></i> Stop
+                        </button>
+                    </div>
+                    <div class="presets-container">
+                        <button class="preset-btn" onclick="definirTempoDescanso(30)">30s</button>
+                        <button class="preset-btn" onclick="definirTempoDescanso(60)">1min</button>
+                        <button class="preset-btn" onclick="definirTempoDescanso(90)">1:30</button>
+                        <button class="preset-btn" onclick="definirTempoDescanso(120)">2min</button>
+                        <button class="preset-btn" onclick="definirTempoDescanso(180)">3min</button>
+                        <button class="preset-btn" onclick="definirTempoDescanso(300)">5min</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Histórico de Treinos -->
+            <div class="historico-container">
+                <div class="historico-titulo">
+                    <i class="fas fa-history"></i>
+                    Histórico de Treinos
+                </div>
+                <div id="historicoTreinos">
+                    <div class="historico-item">
+                        <span>Nenhum treino registrado ainda</span>
+                        <span class="historico-data">Comece seu primeiro treino!</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SEGUNDA -->
+        <div id="Segunda" class="conteudo-secao ativo">
+            <h2 class="titulo-secao">
+                <i class="fas fa-fire"></i>
+                Segunda — Treino A (Peito & Tríceps)
+            </h2>
+            <div class="exercicio-card">
+                <div class="horario">
+                    <i class="fas fa-clock"></i>
+                    18:10 - 19:50
+                </div>
+                <ul class="exercicios-lista">
+                    <li class="exercicio-item">
+                        <span class="exercicio-nome">Supino reto halteres</span>
+                        <span class="exercicio-specs">4x 8-12 reps</span>
+                    </li>
+                    <li class="exercicio-item">
+                        <span class="exercicio-nome">Supino declinado halteres</span>
+                        <span class="exercicio-specs">4x 8-12 reps</span>
+                    </li>
+                    <li class="exercicio-item">
+                        <span class="exercicio-nome">Supino inclinado halteres</span>
+                        <span class="exercicio-specs">4x 8-12 reps</span>
+                    </li>
+                    <li class="exercicio-item">
+                        <span class="exercicio-nome">Peito polia alta</span>
+                        <span class="exercicio-specs">4x 8-12 reps</span>
+                    </li>
+                    <li class="exercicio-item">
+                        <span class="exercicio-nome">Peito polia média</span>
+                        <span class="exercicio-specs">3x 8-12 reps</span>
+                    </li>
+                    <li class="exercicio-item">
+                        <span class="exercicio-nome">Peito polia baixa</span>
+                        <span class="exercicio-specs">3x 8-12 reps</span>
+                    </li>
+                    <li class="exercicio-item">
+                        <span class="exercicio-nome">Paralelas</span>
+                        <span class="exercicio-specs">3x falha</span>
+                    </li>
+                    <li class="exercicio-item">
+                        <span class="exercicio-nome">Tríceps testa barra W</span>
+                        <span class="exercicio-specs">3x 8-12 reps</span>
+                    </li>
+                    <li class="exercicio-item">
+                        <span class="exercicio-nome">Tríceps barra</span>
+                        <span class="exercicio-specs">3x 8-12 reps</span>
+                    </li>
+                    <li class="exercicio-item">
+                        <span class="exercicio-nome">Tríceps corda (drop set)</span>
+                        <span class="exercicio-specs">3x falha</span>
+                    </li>
+                </ul>
+                <div class="stats">
+                    <div class="stat-item">
+                        <span class="stat-number">10</span>
+                        <span class="stat-label">Exercícios</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">34</span>
+                        <span class="stat-label">Séries</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">100min</span>
+                        <span class="stat-label">Duração</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TERÇA -->
+        <div id="Terca" class="conteudo-secao">
+            <h2 class="titulo-secao">
+                <i class="fas fa-bolt"></i>
+                Terça — Treino B (Quadríceps/Panturrilha & Ombros)
+            </h2>
+            <div class="exercicio-card">
+                <div class="horario">
+                    <i class="fas fa-clock"></i>
+                    18:10 - 19:50
+                </div>
+                <ul class="exercicios-lista">
+                    <li class="exercicio-item">
+                        <span class="exercicio-nome">Agachamento smith</span>
+                        <span class="exercicio-specs">4x 8-12 reps</span>
+                    </li>
+                    <li class="exercicio-item">
+                        <span class="exercicio-nome">Agachamento hack</span>
+                        <span class="exercicio-specs">4x 8-12 reps</span>
+                    </li>
+                    <li class="exercicio-item">
+                        <span class="exercicio-nome">Leg press</span>
+                        <span class="exercicio-specs">4x 8-12 reps</span>
+                    </li>
+                    <li class="exercicio-item">
+                        <span class="exercicio-nome">Extensora</span>
+                        <span class="exercicio-specs">4x 8-12 reps</span>
+                    </li>
+                    <li class="exercicio-item">
+                        <span class="exercicio-nome">Panturrilha em pé</span>
+                        <span class="exercicio-specs">3x 8-12 reps</span>
+                    </li>
+                    <li class="exercicio-item">
+                        <span class="exercicio-nome">Panturrilha banco</span>
+                        <span class="exercicio-specs">3x 10-12 reps</span>
+                    </li>
+                    <li class="exercicio-item">
+                        <span class="exercicio-nome">Panturrilha leg press</span>
+                        <span class="exercicio-specs">3x 12 reps</span>
+                    </li>
+                    <li class="exercicio-item">
+                        <span class="exercicio-nome">Elevação frontal</span>
+                        <span class="exercicio-specs">3x 8-12 reps</span>
+                    </li>
+                    <li class="exercicio-item">
+                        <span class="exercicio-nome">Elevação lateral</span>
+                        <span class="exercicio-specs">3x 8-12 reps</span>
+                    </li>
+                    <li class="exercicio-item">
+                        <span class="exercicio-nome">Desenvolvimento</span>
+                        <span class="exercicio-specs">3x 8-12 reps</span>
+                    </li>
+                </ul>
+                <div class="stats">
+                    <div class="stat-item">
+                        <span class="stat-number">10</span>
+                        <span class="stat-label">Exercícios</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">33</span>
+                        <span class="stat-label">Séries</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">100min</span>
+                        <span class="stat-label">Duração</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- QUARTA -->
+        <div id="Quarta" class="conteudo-secao">
+            <h2 class="titulo-secao">
+                <i class="fas fa-bed"></i>
+                Quarta — Descanso
+            </h2>
+            <div class="exercicio-card descanso">
+                <div class="descanso-content">
+                    <i class="fas fa-spa"></i>
+                    <strong>Dia de Recuperação</strong><br>
+                    Recuperação ativa, alongamento ou descanso total 😌<br>
+                    <small>Hidrate-se bem e mantenha uma alimentação balanceada</small>
+                </div>
+            </div>
+        </div>
+
+        <!-- QUINTA -->
+        <div id="Quinta" class="conteudo-secao">
+            <h2 class="titulo-secao">
+                <i class="fas fa-muscle"></i>
+                Quinta — Treino C (Costas & Bíceps)
+            </h2>
+            <div class="exercicio-card">
+                <div class="horario">
+                    <i class="fas fa-clock"></i>
+                    18:10 - 19:50
+                </div>
+                <ul class="exercicios-lista">
+                    <li class="exercicio-item">
+                        <span class="exercicio-nome">Puxada pulley alto com barra</span>
+                        <span class="exercicio-specs">4x 8-12 reps</span>
+                    </li>
+                    <li class="exercicio-item">
+                        <span class="exercicio-nome">Puxada pulley alto triângulo</span>
+                        <span class="exercicio-specs">4x 8-12 reps</span>
+                    </li>
+                    <li class="exercicio-item">
+                        <span class="exercicio-nome">Remada cavalinho</span>
+                        <span class="exercicio-specs">4x 8-12 reps</span>
+                    </li>
+                    <li class="exercicio-item">
+                        <span class="exercicio-nome">Remada baixa polia</span>
+                        <span class="exercicio-specs">4x 8-12 reps</span>
+                    </li>
+                    <li class="exercicio-item">
+                        <span class="exercicio-nome">Remada unilateral polia</span>
+                        <span class="exercicio-specs">4x 8-12 reps</span>
+                    </li>
+                    <li class="exercicio-item">
+                        <span class="exercicio-nome">Puxada costas banco polia alta</span>
+                        <span class="exercicio-specs">4x 8-12 reps</span>
+                    </li>
+                    <li class="exercicio-item">
+                        <span class="exercicio-nome">Puxada frente banco polia média</span>
+                        <span class="exercicio-specs">4x 8-12 reps</span>
+                    </li>
+                    <li class="exercicio-item">
+                        <span class="exercicio-nome">Puxada pullface polia</span>
+                        <span class="exercicio-specs">4x 8-12 reps</span>
+                    </li>
+                    <li class="exercicio-item">
+                        <span class="exercicio-nome">Rosca martelo banco</span>
+                        <span class="exercicio-specs">4x 8-12 reps</span>
+                    </li>
+                    <li class="exercicio-item">
+                        <span class="exercicio-nome">Rosca polia barra W</span>
+                        <span class="exercicio-specs">4x 8-12 reps</span>
+                    </li>
+                    <li class="exercicio-item">
+                        <span class="exercicio-nome">Rosca unilateral banco</span>
+                        <span class="exercicio-specs">3x 8-12 reps</span>
+                    </li>
+                </ul>
+                <div class="stats">
+                    <div class="stat-item">
+                        <span class="stat-number">11</span>
+                        <span class="stat-label">Exercícios</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">43</span>
+                        <span class="stat-label">Séries</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">100min</span>
+                        <span class="stat-label">Duração</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SEXTA -->
+        <div id="Sexta" class="conteudo-secao">
+            <h2 class="titulo-secao">
+                <i class="fas fa-running"></i>
+                Sexta — Treino D (Posterior & Trapézio/Posterior Ombro)
+            </h2>
+            <div class="exercicio-card">
+                <div class="horario">
+                    <i class="fas fa-clock"></i>
+                    18:10 - 19:50
+                </div>
+                <ul class="exercicios-lista">
+                    <li class="exercicio-item">
+                        <span class="exercicio-nome">Agachamento stiff</span>
+                        <span class="exercicio-specs">4x 8-12 reps</span>
+                    </li>
+                    <li class="exercicio-item">
+                        <span class="exercicio-nome">Mesa flexora</span>
+                        <span class="exercicio-specs">4x 8-12 reps</span>
+                    </li>
+                    <li class="exercicio-item">
+                        <span class="exercicio-nome">Cadeira flexora</span>
+                        <span class="exercicio-specs">4x 8-12 reps</span>
+                    </li>
+                    <li class="exercicio-item">
+                        <span class="exercicio-nome">Leg press pé alto</span>
+                        <span class="exercicio-specs">4x 8-12 reps</span>
+                    </li>
+                    <li class="exercicio-item">
+                        <span class="exercicio-nome">Levantamento terra</span>
+                        <span class="exercicio-specs">3x 8-12 reps</span>
+                    </li>
+                    <li class="exercicio-item">
+                        <span class="exercicio-nome">Trapézio</span>
+                        <span class="exercicio-specs">3x 10-12 reps</span>
+                    </li>
+                    <li class="exercicio-item">
+                        <span class="exercicio-nome">Posterior de ombro</span>
+                        <span class="exercicio-specs">3x 8-12 reps</span>
+                    </li>
+                    <li class="exercicio-item">
+                        <span class="exercicio-nome">Panturrilha em pé</span>
+                        <span class="exercicio-specs">3x 8-12 reps</span>
+                    </li>
+                </ul>
+                <div class="stats">
+                    <div class="stat-item">
+                        <span class="stat-number">8</span>
+                        <span class="stat-label">Exercícios</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">28</span>
+                        <span class="stat-label">Séries</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">100min</span>
+                        <span class="stat-label">Duração</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SÁBADO -->
+        <div id="Sabado" class="conteudo-secao">
+            <h2 class="titulo-secao">
+                <i class="fas fa-gamepad"></i>
+                Sábado — Descanso
+            </h2>
+            <div class="exercicio-card descanso">
+                <div class="descanso-content">
+                    <i class="fas fa-futbol"></i>
+                    <strong>Dia de Lazer</strong><br>
+                    Descanso, mobilidade ou lazer ⚽<br>
+                    <small>Aproveite para fazer atividades que você gosta!</small>
+                </div>
+            </div>
+        </div>
+
+        <!-- DOMINGO -->
+        <div id="Domingo" class="conteudo-secao">
+            <h2 class="titulo-secao">
+                <i class="fas fa-couch"></i>
+                Domingo — Descanso
+            </h2>
+            <div class="exercicio-card descanso">
+                <div class="descanso-content">
+                    <i class="fas fa-bed"></i>
+                    <strong>Recuperação Total</strong><br>
+                    Recuperação total 😴<br>
+                    <small>Prepare-se para uma nova semana de treinos!</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notificação -->
+    <div id="notification" class="notification">
+        <div class="notification-title">Tempo Esgotado!</div>
+        <div class="notification-message">Seu tempo de descanso acabou. Hora de voltar ao treino!</div>
+    </div>
+
+    <script>
+        // ===== VARIÁVEIS GLOBAIS =====
+        let cronometroTreinoInterval;
+        let timerDescansoInterval;
+        let tempoTreino = 0; // em segundos
+        let tempoDescanso = 60; // em segundos
+        let tempoDescansoOriginal = 60;
+        let cronometroTreinoAtivo = false;
+        let timerDescansoAtivo = false;
+
+        // ===== FUNÇÕES DE NAVEGAÇÃO =====
+        function abrirSecao(evt, secaoNome) {
+            // Remove classe ativo de todos os conteúdos
+            const conteudos = document.getElementsByClassName("conteudo-secao");
+            for (let i = 0; i < conteudos.length; i++) {
+                conteudos[i].classList.remove("ativo");
+            }
+
+            // Remove classe ativo de todos os botões
+            const botoes = document.getElementsByClassName("botao-principal");
+            for (let i = 0; i < botoes.length; i++) {
+                botoes[i].classList.remove("ativo");
+            }
+
+            // Mostra o conteúdo selecionado e ativa o botão
+            document.getElementById(secaoNome).classList.add("ativo");
+            evt.currentTarget.classList.add("ativo");
+
+            // Salva a preferência no localStorage
+            localStorage.setItem('secaoAtiva', secaoNome);
+        }
+
+        // ===== FUNÇÕES DO CRONÔMETRO DE TREINO =====
+        function iniciarCronometroTreino() {
+            if (!cronometroTreinoAtivo) {
+                cronometroTreinoAtivo = true;
+                cronometroTreinoInterval = setInterval(() => {
+                    tempoTreino++;
+                    atualizarDisplayCronometroTreino();
+                }, 1000);
+                
+                document.getElementById('cronometroTreino').classList.add('ativo');
+                mostrarNotificacao('Cronômetro Iniciado', 'Seu treino começou! Boa sorte! 💪');
+            }
+        }
+
+        function pausarCronometroTreino() {
+            if (cronometroTreinoAtivo) {
+                cronometroTreinoAtivo = false;
+                clearInterval(cronometroTreinoInterval);
+                document.getElementById('cronometroTreino').classList.remove('ativo');
+                mostrarNotificacao('Cronômetro Pausado', 'Treino pausado. Descanse um pouco! ⏸️');
+            }
+        }
+
+        function resetarCronometroTreino() {
+            cronometroTreinoAtivo = false;
+            clearInterval(cronometroTreinoInterval);
+            
+            // Salva o tempo no histórico se foi maior que 1 minuto
+            if (tempoTreino > 60) {
+                salvarTreinoNoHistorico(tempoTreino);
+            }
+            
+            tempoTreino = 0;
+            atualizarDisplayCronometroTreino();
+            document.getElementById('cronometroTreino').classList.remove('ativo');
+            mostrarNotificacao('Cronômetro Resetado', 'Pronto para um novo treino! 🔄');
+        }
+
+        function atualizarDisplayCronometroTreino() {
+            const horas = Math.floor(tempoTreino / 3600);
+            const minutos = Math.floor((tempoTreino % 3600) / 60);
+            const segundos = tempoTreino % 60;
+            
+            const display = `${horas.toString().padStart(2, '0')}:${minutos.toString().padStart(2, '0')}:${segundos.toString().padStart(2, '0')}`;
+            document.getElementById('cronometroTreino').textContent = display;
+        }
+
+        // ===== FUNÇÕES DO TIMER DE DESCANSO =====
+        function iniciarTimerDescanso() {
+            if (!timerDescansoAtivo && tempoDescanso > 0) {
+                timerDescansoAtivo = true;
+                timerDescansoInterval = setInterval(() => {
+                    tempoDescanso--;
+                    atualizarDisplayTimerDescanso();
+                    
+                    // Alertas visuais
+                    const display = document.getElementById('timerDescanso');
+                    if (tempoDescanso <= 10 && tempoDescanso > 5) {
+                        display.classList.add('alerta');
+                        display.classList.remove('perigo');
+                    } else if (tempoDescanso <= 5) {
+                        display.classList.add('perigo');
+                        display.classList.remove('alerta');
+                    }
+                    
+                    if (tempoDescanso <= 0) {
+                        pararTimerDescanso();
+                        mostrarNotificacao('Tempo Esgotado!', 'Seu descanso acabou! Hora de voltar ao treino! 🔥');
+                        tocarAlerta();
+                    }
+                }, 1000);
+                
+                document.getElementById('timerDescanso').classList.add('ativo');
+                mostrarNotificacao('Timer Iniciado', `Descanse por ${formatarTempo(tempoDescanso)} ⏰`);
+            }
+        }
+
+        function pausarTimerDescanso() {
+            if (timerDescansoAtivo) {
+                timerDescansoAtivo = false;
+                clearInterval(timerDescansoInterval);
+                document.getElementById('timerDescanso').classList.remove('ativo', 'alerta', 'perigo');
+                mostrarNotificacao('Timer Pausado', 'Descanso pausado ⏸️');
+            }
+        }
+
+        function pararTimerDescanso() {
+            timerDescansoAtivo = false;
+            clearInterval(timerDescansoInterval);
+            tempoDescanso = tempoDescansoOriginal;
+            atualizarDisplayTimerDescanso();
+            
+            const display = document.getElementById('timerDescanso');
+            display.classList.remove('ativo', 'alerta', 'perigo');
+        }
+
+        function definirTempoDescanso(segundos) {
+            if (!timerDescansoAtivo) {
+                tempoDescanso = segundos;
+                tempoDescansoOriginal = segundos;
+                atualizarDisplayTimerDescanso();
+                mostrarNotificacao('Tempo Definido', `Timer configurado para ${formatarTempo(segundos)} ⏱️`);
+            }
+        }
+
+        function atualizarDisplayTimerDescanso() {
+            const display = formatarTempo(tempoDescanso);
+            document.getElementById('timerDescanso').textContent = display;
+        }
+
+        function formatarTempo(segundos) {
+            const mins = Math.floor(segundos / 60);
+            const secs = segundos % 60;
+            return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+        }
+
+        // ===== HISTÓRICO DE TREINOS =====
+        function salvarTreinoNoHistorico(tempoSegundos) {
+            const agora = new Date();
+            const data = agora.toLocaleDateString('pt-BR');
+            const hora = agora.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+            
+            const horas = Math.floor(tempoSegundos / 3600);
+            const minutos = Math.floor((tempoSegundos % 3600) / 60);
+            const segundos = tempoSegundos % 60;
+            const tempoFormatado = `${horas.toString().padStart(2, '0')}:${minutos.toString().padStart(2, '0')}:${segundos.toString().padStart(2, '0')}`;
+            
+            // Recupera histórico existente
+            let historico = JSON.parse(localStorage.getItem('historicoTreinos') || '[]');
+            
+            // Adiciona novo treino
+            historico.unshift({
+                tempo: tempoFormatado,
+                data: data,
+                hora: hora,
+                timestamp: agora.getTime()
+            });
+            
+            // Mantém apenas os últimos 10 treinos
+            if (historico.length > 10) {
+                historico = historico.slice(0, 10);
+            }
+            
+            // Salva no localStorage
+            localStorage.setItem('historicoTreinos', JSON.stringify(historico));
+            
+            // Atualiza a exibição
+            atualizarHistoricoDisplay();
+        }
+
+        function atualizarHistoricoDisplay() {
+            const historico = JSON.parse(localStorage.getItem('historicoTreinos') || '[]');
+            const container = document.getElementById('historicoTreinos');
+            
+            if (historico.length === 0) {
+                container.innerHTML = `
+                    <div class="historico-item">
+                        <span>Nenhum treino registrado ainda</span>
+                        <span class="historico-data">Comece seu primeiro treino!</span>
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = historico.map(treino => `
+                <div class="historico-item">
+                    <span class="historico-tempo">${treino.tempo}</span>
+                    <span class="historico-data">${treino.data} às ${treino.hora}</span>
+                </div>
+            `).join('');
+        }
+
+        // ===== NOTIFICAÇÕES =====
+        function mostrarNotificacao(titulo, mensagem) {
+            const notification = document.getElementById('notification');
+            notification.querySelector('.notification-title').textContent = titulo;
+            notification.querySelector('.notification-message').textContent = mensagem;
+            
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        function tocarAlerta() {
+            // Cria um beep usando Web Audio API
+            try {
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+                
+                oscillator.frequency.value = 800;
+                oscillator.type = 'sine';
+                
+                gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.5);
+                
+                oscillator.start(audioContext.currentTime);
+                oscillator.stop(audioContext.currentTime + 0.5);
+            } catch (e) {
+                console.log('Áudio não suportado');
+            }
+        }
+
+        // ===== FUNÇÃO PARA ALTERNAR TEMA =====
+        function toggleTheme() {
+            const body = document.body;
+            const toggleBtn = document.querySelector('.dark-mode-toggle i');
+            
+            body.classList.toggle('light-mode');
+            
+            if (body.classList.contains('light-mode')) {
+                toggleBtn.className = 'fas fa-sun';
+                localStorage.setItem('theme', 'light');
+            } else {
+                toggleBtn.className = 'fas fa-moon';
+                localStorage.setItem('theme', 'dark');
+            }
+        }
+
+        // ===== FUNÇÃO PARA CARREGAR PREFERÊNCIAS SALVAS =====
+        function carregarPreferencias() {
+            // Carregar tema salvo
+            const temaSalvo = localStorage.getItem('theme');
+            if (temaSalvo === 'light') {
+                document.body.classList.add('light-mode');
+                document.querySelector('.dark-mode-toggle i').className = 'fas fa-sun';
+            }
+
+            // Carregar seção ativa salva
+            const secaoSalva = localStorage.getItem('secaoAtiva');
+            if (secaoSalva) {
+                const botaoSecao = document.querySelector(`[onclick*="${secaoSalva}"]`);
+                if (botaoSecao) {
+                    // Remove ativo do botão padrão
+                    document.getElementById('defaultOpen').classList.remove('ativo');
+                    document.getElementById('Segunda').classList.remove('ativo');
+                    
+                    // Ativa a seção salva
+                    botaoSecao.classList.add('ativo');
+                    document.getElementById(secaoSalva).classList.add('ativo');
+                }
+            } else {
+                // Se não há preferência salva, ativa segunda-feira por padrão
+                document.getElementById("defaultOpen").classList.add('ativo');
+                document.getElementById('Segunda').classList.add('ativo');
+            }
+            
+            // Carregar histórico de treinos
+            atualizarHistoricoDisplay();
+        }
+
+        // ===== FUNÇÃO PARA ADICIONAR EFEITOS INTERATIVOS =====
+        function adicionarEfeitosInterativos() {
+            const exercicios = document.querySelectorAll('.exercicio-item');
+            
+            exercicios.forEach(exercicio => {
+                exercicio.addEventListener('click', function() {
+                    this.classList.toggle('concluido');
+                    
+                    // Adiciona efeito visual de conclusão
+                    if (this.classList.contains('concluido')) {
+                        this.style.opacity = '0.6';
+                        this.style.textDecoration = 'line-through';
+                        this.querySelector('.exercicio-nome').innerHTML = '✅ ' + this.querySelector('.exercicio-nome').textContent.replace('✅ ', '');
+                    } else {
+                        this.style.opacity = '1';
+                        this.style.textDecoration = 'none';
+                        this.querySelector('.exercicio-nome').innerHTML = this.querySelector('.exercicio-nome').textContent.replace('✅ ', '');
+                    }
+                });
+            });
+        }
+
+        // ===== INICIALIZAÇÃO =====
+        document.addEventListener('DOMContentLoaded', function() {
+            carregarPreferencias();
+            adicionarEfeitosInterativos();
+            
+            // Adiciona efeito de entrada suave
+            document.querySelector('.container').style.animation = 'slideIn 0.8s ease-out';
+            
+            // Inicializa displays
+            atualizarDisplayCronometroTreino();
+            atualizarDisplayTimerDescanso();
+        });
+
+        // ===== SUPORTE A GESTOS PARA DISPOSITIVOS MÓVEIS =====
+        let startX = 0;
+        let startY = 0;
+
+        document.addEventListener('touchstart', function(e) {
+            startX = e.touches[0].clientX;
+            startY = e.touches[0].clientY;
+        });
+
+        document.addEventListener('touchend', function(e) {
+            if (!startX || !startY) return;
+
+            let endX = e.changedTouches[0].clientX;
+            let endY = e.changedTouches[0].clientY;
+
+            let diffX = startX - endX;
+            let diffY = startY - endY;
+
+            // Se o movimento horizontal for maior que o vertical
+            if (Math.abs(diffX) > Math.abs(diffY)) {
+                const botaoAtivo = document.querySelector('.botao-principal.ativo');
+                const todosBotoes = Array.from(document.querySelectorAll('.botao-principal'));
+                const indiceAtual = todosBotoes.indexOf(botaoAtivo);
+
+                if (diffX > 50 && indiceAtual < todosBotoes.length - 1) {
+                    // Swipe para esquerda - próxima seção
+                    todosBotoes[indiceAtual + 1].click();
+                } else if (diffX < -50 && indiceAtual > 0) {
+                    // Swipe para direita - seção anterior
+                    todosBotoes[indiceAtual - 1].click();
+                }
+            }
+
+            startX = 0;
+            startY = 0;
+        });
+
+        // ===== ATALHOS DE TECLADO =====
+        document.addEventListener('keydown', function(e) {
+            // Apenas quando estiver na aba do cronômetro
+            if (document.getElementById('Cronometro').classList.contains('ativo')) {
+                switch(e.code) {
+                    case 'Space':
+                        e.preventDefault();
+                        if (cronometroTreinoAtivo) {
+                            pausarCronometroTreino();
+                        } else {
+                            iniciarCronometroTreino();
+                        }
+                        break;
+                    case 'KeyR':
+                        e.preventDefault();
+                        resetarCronometroTreino();
+                        break;
+                    case 'KeyT':
+                        e.preventDefault();
+                        if (timerDescansoAtivo) {
+                            pausarTimerDescanso();
+                        } else {
+                            iniciarTimerDescanso();
+                        }
+                        break;
+                    case 'KeyS':
+                        e.preventDefault();
+                        pararTimerDescanso();
+                        break;
+                }
+            }
+        });
+    </script>
+</body>
+</html>
